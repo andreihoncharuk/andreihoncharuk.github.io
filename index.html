@@ -486,6 +486,7 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
 :is(.bar,.first) .fine.ok{color:var(--mint);font-size:1.0625rem;font-weight:600}
 :is(.bar,.first) .fine.bad{color:#ffb86b}
 :is(.bar,.first) #notify.done .field{display:none}
+:is(.bar,.first) #notify .follow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1rem}
 :is(.bar,.first) .studio-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem 4rem;align-items:end;margin-bottom:2.5rem}
 :is(.bar,.first) .studio-head p{color:#c3cad6;margin:0 0 1rem;max-width:44ch}
 :is(.bar,.first) .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.75rem}
@@ -734,9 +735,10 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
     <div class="pad cut"><div class="pad-in cut">
       <h2 id="dayone-title"><small>Evac opens in December</small>Be there on day one</h2>
       <form id="notify" novalidate>
-        <p>Leave your email and we&rsquo;ll write once, the day it&rsquo;s out, so you&rsquo;re in the first matches while the lobbies fill with real rivals.</p>
+        <p>Follow us on TikTok or Instagram and leave your email. The day it&rsquo;s out we write once, with your own code: the LASER STORM super, the FRACTAL rifle and the STORM CORE backpack, unlocked from your first match.</p>
+        <div class="follow"><a class="btn sm cut" href="https://www.tiktok.com/@exfil.2088.rivals"><svg aria-hidden="true" fill="currentColor"><use href="#i-tt"/></svg>Follow on TikTok</a><a class="btn sm cut" href="https://www.instagram.com/exfil.2088.rivals/"><svg aria-hidden="true" fill="currentColor"><use href="#i-ig"/></svg>Follow on Instagram</a></div>
         <div class="field"><input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Your email" autocomplete="email"><button class="btn hot cut" type="submit">Notify me</button></div>
-        <p class="fine" id="notifyMsg" role="status">One email at launch. No spam, never shared. <a href="/data-deletion/#launch-emails">Privacy</a></p>
+        <p class="fine" id="notifyMsg" role="status">One email at launch, with your code. No spam, never shared. <a href="/data-deletion/#launch-emails">Privacy</a></p>
       </form>
     </div></div>
   </section>
@@ -861,8 +863,9 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
 
 <dialog class="shotbox" id="shotbox" aria-label="Screenshot"><button class="sb-x" type="button" aria-label="Close">&times;</button><figure><img src="data:," alt=""><figcaption></figcaption></figure><button class="sb-prev" type="button" aria-label="Previous screenshot">&lsaquo;</button><button class="sb-next" type="button" aria-label="Next screenshot">&rsaquo;</button></dialog>
 
-<script>/* Launch emails: the address goes to the studio's Firestore (create only; the owner alone can read it).
-   The document id is a hash of the address, so signing up twice keeps one entry. */
+<script>/* Launch emails: the address goes to the game's Unity backend (Cloud Code "subscribe", Tools/promo in the game's
+   repo), which mails everyone their own promo code on launch day, and to the studio's Firestore for the dashboard
+   (create only; the owner alone can read it). Both key it by a hash of the address, so signing up twice keeps one entry. */
 (function(){var f=document.getElementById('notify');if(!f)return;var msg=document.getElementById('notifyMsg'),inp=f.email,btn=f.querySelector('button');
 function done(t){f.classList.add('done');msg.className='fine ok';msg.textContent=t;}
 try{if(localStorage.getItem('sss-er-notify'))done('You’re on the list. See you at launch!')}catch(e){}
@@ -870,11 +873,22 @@ f.addEventListener('submit',function(e){e.preventDefault();var email=inp.value.t
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>120){msg.className='fine bad';msg.textContent='Please enter a valid email address.';inp.focus();return}
 btn.disabled=true;btn.textContent='Sending…';
 var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r===location.hostname)r='';
+var P='2f8f9c6f-4c23-4962-b4a2-5b28f541809c';
+var unity=fetch('https://player-auth.services.api.unity.com/v1/authentication/anonymous',{method:'POST',headers:{'ProjectId':P,'UnityEnvironment':'production','Content-Type':'application/json'},body:'{}'})
+.then(function(res){if(!res.ok)throw 0;return res.json()})
+.then(function(a){return fetch('https://cloud-code.services.api.unity.com/v1/projects/'+P+'/scripts/subscribe',{method:'POST',headers:{'Authorization':'Bearer '+a.idToken,'Content-Type':'application/json'},
+body:JSON.stringify({params:{email:email,ref:r.slice(0,120),lang:(navigator.language||'').slice(0,8)}})})})
+.then(function(res){if(!res.ok)throw 0;return res.json()}).then(function(j){return j.output});
 crypto.subtle.digest('SHA-256',new TextEncoder().encode('exfilrivals:'+email)).then(function(h){
 var id=Array.prototype.map.call(new Uint8Array(h),function(b){return('0'+b.toString(16)).slice(-2)}).join('');
 return fetch('https://firestore.googleapis.com/v1/projects/six-strokes-games/databases/(default)/documents/subscribers?documentId='+id+'&key=AIzaSyCrIDt3inF5X2MwUu4r0uWN3l249s1qnqU',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({fields:{email:{stringValue:email},game:{stringValue:'exfilrivals'},day:{stringValue:new Date().toISOString().slice(0,10)},ref:{stringValue:r.slice(0,120)}}})})})
-.then(function(res){if(res.ok||res.status===409){try{localStorage.setItem('sss-er-notify','1')}catch(e){}done(res.ok?'You’re on the list. We’ll email you the day Exfil 2088: Rivals is out.':'You’re already on the list. See you at launch!')}else throw 0})
+.catch(function(){});
+unity.then(function(o){
+if(o.reason==='bad'){btn.disabled=false;btn.textContent='Notify me';msg.className='fine bad';msg.textContent='Please enter a valid email address.';inp.focus();return}
+if(o.reason==='limit'){btn.disabled=false;btn.textContent='Notify me';msg.className='fine bad';msg.textContent='This browser already signed up a few addresses.';return}
+try{localStorage.setItem('sss-er-notify','1')}catch(e){}
+done(o.ok?'You’re on the list. Your code comes by email the day Exfil 2088: Rivals is out.':'You’re already on the list. See you at launch!')})
 .catch(function(){btn.disabled=false;btn.textContent='Notify me';msg.className='fine bad';msg.textContent='Something went wrong. Please try again in a minute.'})});})();</script>
 <script>/* Exfil screenshots: open full size in a dialog, step with the arrows (keys or buttons). Without <dialog> the links just open the image. */
 (function(){var box=document.getElementById('shotbox');if(!box||!box.showModal)return;

@@ -169,6 +169,12 @@ body.purge .hud-bar i{background:var(--purge)}
 .fine.ok{color:#6cf5c7;font-size:17px;font-weight:600}
 .fine.bad{color:#ffb86b}
 #notify.done .field{display:none}
+#notify p{margin:0}
+.follow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.field{align-items:stretch}
+.field input,.field .btn{box-sizing:border-box;height:54px;min-height:0;margin:0}
+.field .btn{flex:none;padding:0 26px}
+#notify .fine{margin-top:14px;line-height:1.5}
 
 /* the studio and its games */
 .studio{background:var(--deeper)}
@@ -260,6 +266,8 @@ p.desc{color:#c3ccd8;max-width:58ch}
   .modes{grid-template-columns:1fr}
   .spec{grid-template-columns:1fr}
   .field{flex-direction:column}.field .btn{justify-content:center}
+  .field input{flex:none}
+  .follow .btn{flex:1 1 auto;justify-content:center}
   .sb-prev,.sb-next{top:auto;bottom:-62px}.sb-prev{left:calc(50% - 58px)}.sb-next{right:calc(50% - 58px)}.shotbox figcaption{margin-top:74px}
 }
 @media(max-width:460px){.beats{grid-template-columns:1fr}.tl-marks li:first-child{display:none}}
@@ -487,7 +495,6 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
 :is(.bar,.first) .fine.bad{color:#ffb86b}
 :is(.bar,.first) #notify.done .field{display:none}
 .handle{color:#2ef2ff;font-weight:inherit;white-space:nowrap}
-:is(.bar,.first) #notify .follow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1rem}
 :is(.bar,.first) .studio-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem 4rem;align-items:end;margin-bottom:2.5rem}
 :is(.bar,.first) .studio-head p{color:#c3cad6;margin:0 0 1rem;max-width:44ch}
 :is(.bar,.first) .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.75rem}

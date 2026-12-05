@@ -170,7 +170,8 @@ body.purge .hud-bar i{background:var(--purge)}
 .fine.bad{color:#ffb86b}
 #notify.done .field{display:none}
 #notify p{margin:0}
-.follow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.follow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 28px}
+.follow .btn{justify-content:center;min-width:0}
 .field{align-items:stretch}
 .field input,.field .btn{box-sizing:border-box;height:54px;min-height:0;margin:0}
 .field .btn{flex:none;padding:0 26px}
@@ -267,7 +268,6 @@ p.desc{color:#c3ccd8;max-width:58ch}
   .spec{grid-template-columns:1fr}
   .field{flex-direction:column}.field .btn{justify-content:center}
   .field input{flex:none}
-  .follow .btn{flex:1 1 auto;justify-content:center}
   .sb-prev,.sb-next{top:auto;bottom:-62px}.sb-prev{left:calc(50% - 58px)}.sb-next{right:calc(50% - 58px)}.shotbox figcaption{margin-top:74px}
 }
 @media(max-width:460px){.beats{grid-template-columns:1fr}.tl-marks li:first-child{display:none}}
@@ -745,7 +745,7 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
       <h2 id="dayone-title"><small>Evac opens in December</small>Be there on day one</h2>
       <form id="notify" novalidate>
         <p>Follow <strong class="handle">@exfil.2088.rivals</strong> on TikTok or Instagram and leave your email. The day it&rsquo;s out we write once, with your own code: the LASER STORM super, the FRACTAL rifle and the STORM CORE backpack, unlocked from your first match.</p>
-        <div class="follow"><a class="btn sm cut" href="https://www.tiktok.com/@exfil.2088.rivals"><svg aria-hidden="true" fill="currentColor"><use href="#i-tt"/></svg>Follow on TikTok</a><a class="btn sm cut" href="https://www.instagram.com/exfil.2088.rivals/"><svg aria-hidden="true" fill="currentColor"><use href="#i-ig"/></svg>Follow on Instagram</a></div>
+        <div class="follow"><a class="btn sm cut" href="https://www.tiktok.com/@exfil.2088.rivals" aria-label="Follow on TikTok"><svg aria-hidden="true" fill="currentColor"><use href="#i-tt"/></svg>TikTok</a><a class="btn sm cut" href="https://www.instagram.com/exfil.2088.rivals/" aria-label="Follow on Instagram"><svg aria-hidden="true" fill="currentColor"><use href="#i-ig"/></svg>Instagram</a></div>
         <div class="field"><input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Your email" autocomplete="email"><button class="btn hot cut" type="submit">Notify me</button></div>
         <p class="fine" id="notifyMsg" role="status">One email at launch, with your code. No spam, never shared. <a href="/data-deletion/#launch-emails">Privacy</a></p>
       </form>

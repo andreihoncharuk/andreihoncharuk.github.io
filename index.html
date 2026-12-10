@@ -11,9 +11,7 @@
 <meta property="og:title" content="Six Strokes Studio">
 <meta property="og:description" content="Exfil 2088: Rivals is coming soon. Get a launch-day email.">
 <meta property="og:image" content="https://andreihoncharuk.github.io/img/feature/exfil-rivals.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/chakra-petch.css">
 <style>
 /* The page plays out as one 4-minute Rivals match: the HUD clock runs 0:00 to 4:00 with the scroll,
    and the footer is the purge. Colours mean the same thing they do in the game:
@@ -236,6 +234,7 @@ p.desc{color:#c3ccd8;max-width:58ch}
 .social svg{width:20px;height:20px}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:clamp(64px,8vw,120px);padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;color:#ffc2cd}
 .legal a{color:#fff}
+.legal-links{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 /* screenshot viewer */
 .shotbox{width:min(1600px,94vw);max-width:none;max-height:none;padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
@@ -866,7 +865,7 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
       <a class="cut" href="https://www.tiktok.com/@sixstrokes.studio" aria-label="TikTok" title="TikTok"><svg aria-hidden="true" fill="currentColor"><use href="#i-tt"/></svg></a>
       <a class="cut" href="https://www.instagram.com/sixstrokesstudio/" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" fill="currentColor"><use href="#i-ig"/></svg></a>
     </nav>
-    <p class="legal"><svg class="mark" viewBox="236 422 607 235" fill="currentColor" aria-hidden="true"><polygon id="sss3" points="272,422 380,422 415,457 415,493 371,493 371,472 360,461 292,461 281,472 281,507 292,518 380,518 417,555 417,621 381,657 272,657 236,621 236,587 281,587 281,606 292,617 361,617 372,606 372,567 361,556 272,556 236,520 236,457"/><use href="#sss3" x="213"/><use href="#sss3" x="426"/></svg><span>Six Strokes Studio, Andrii Honcharuk</span><a href="/data-deletion/">Data deletion</a></p>
+    <p class="legal"><svg class="mark" viewBox="236 422 607 235" fill="currentColor" aria-hidden="true"><polygon id="sss3" points="272,422 380,422 415,457 415,493 371,493 371,472 360,461 292,461 281,472 281,507 292,518 380,518 417,555 417,621 381,657 272,657 236,621 236,587 281,587 281,606 292,617 361,617 372,606 372,567 361,556 272,556 236,520 236,457"/><use href="#sss3" x="213"/><use href="#sss3" x="426"/></svg><span>Six Strokes Studio, Andrii Honcharuk</span><span class="legal-links"><a href="/data-deletion/#website">Privacy</a><a href="/data-deletion/">Data deletion</a></span></p>
   </div>
 </footer>
 

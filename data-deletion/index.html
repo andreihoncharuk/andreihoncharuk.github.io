@@ -9,8 +9,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#05070d">
-<title>Data deletion — Six Strokes Studio</title>
-<meta name="description" content="How to ask Six Strokes Studio to delete your data from Last Fire and Hot Pursuit Zero.">
+<title>Your data and how to delete it — Six Strokes Studio</title>
+<meta name="description" content="What data Six Strokes Studio games and website keep outside your device, and how to have it deleted.">
 <link rel="stylesheet" href="/fonts/chakra-petch.css">
 <style>
 :root{--bg:#05070d;--ink:#e6edf3;--dim:#8b96a8;--line:#28324a;--me:#6cf5c7}
@@ -25,6 +25,7 @@ h2{font-size:18px;font-weight:600;margin:38px 0 10px;color:var(--me);letter-spac
 p{margin:0 0 14px}
 ul{margin:0 0 14px;padding-left:22px}
 li{margin-bottom:7px}
+h3{font-size:16px;font-weight:600;margin:24px 0 8px;color:var(--me)}
 a{color:var(--me);text-decoration:none;overflow-wrap:anywhere}
 a:hover,a:focus-visible{text-decoration:underline}
 .back{display:inline-flex;align-items:center;gap:7px;margin:0 0 26px;
@@ -38,43 +39,75 @@ footer{margin-top:48px;padding-top:22px;border-top:1.5px solid var(--line);color
 <body>
 <div class="wrap">
 <a class="back" href="/"><span>&larr;</span> Six Strokes Studio</a>
-<h1>Delete your data</h1>
+<h1>Your data and how to delete it</h1>
 <p class="meta">Six Strokes Studio (Andrii Honcharuk) · Last updated: 10 December 2026</p>
 
-<p>This page explains how to delete your data from <strong>Last Fire</strong>
-(<code>com.sixstrokes.lastfire</code>) and <strong>Hot Pursuit Zero</strong>
-(<code>com.sixstrokes.hotpursuitzero</code>).</p>
+<p>Most of our games keep everything on your device. This page lists everything that leaves it, game by game,
+and how to have it deleted. Each game’s privacy policy has the full details. We answer every request within
+30 days and reply by e-mail when it’s done.</p>
 
-<h2>Invite-code data (stored by us)</h2>
-<p>The only data we keep outside your device is the data behind the optional invite feature:
-an anonymous random ID for your installation, your invite code, and a record of which
-anonymous ID entered which code. To have it deleted:</p>
+<h2>At a glance</h2>
+<ul>
+<li><strong>Exfil 2088: Rivals</strong>: cloud save and leaderboard entry (Unity Gaming Services). <a href="#exfil-rivals">How to delete</a></li>
+<li><strong>AI Slop: PvP Battle</strong>: hero name and points on the daily leaderboard (Unity Gaming Services). <a href="#ai-slop">How to delete</a></li>
+<li><strong>Last Fire</strong> and <strong>Hot Pursuit Zero</strong>: invite-code data (Google Firebase); Last Fire also sends anonymous play statistics. <a href="#invite-codes">How to delete</a></li>
+<li><strong>Neon Crush</strong>: gameplay analytics, only if you agreed to them (Unity Analytics). <a href="#neon-crush">How to delete</a></li>
+<li><strong>All our other games</strong>: nothing. Progress and settings stay on your device. <a href="#on-device">How to delete</a></li>
+<li><strong>This website</strong>: anonymous visit counts, and your e-mail if you sign up for a launch e-mail. <a href="#website">Details</a></li>
+</ul>
+
+<h2 id="exfil-rivals">Exfil 2088: Rivals</h2>
+<p>The game keeps a cloud copy of your progress and your leaderboard entry (operator name and rating) on
+Unity Gaming Services, under an anonymous player ID that isn’t linked to your name, e-mail or Google/Apple account.
+To delete them, e-mail <a href="mailto:sixstrokesstudio@gmail.com">sixstrokesstudio@gmail.com</a> with the subject “Delete my Exfil data” and your operator name as it appears on the
+leaderboard. We delete the cloud save and the leaderboard entry. Uninstalling removes the copy on your device.</p>
+
+<h2 id="ai-slop">AI Slop: PvP Battle</h2>
+<p>Online matches and the daily leaderboard run on Unity Gaming Services under an anonymous player ID. The only
+thing kept is your hero’s name and points on the daily leaderboard. To have your entries removed, e-mail <a href="mailto:sixstrokesstudio@gmail.com">sixstrokesstudio@gmail.com</a> with
+the subject “Delete my AI Slop data”, your hero’s name and the day you played. Everything else (heroes, coins,
+stats, settings) stays on your device.</p>
+
+<h2 id="invite-codes">Last Fire and Hot Pursuit Zero: invite codes</h2>
+<p>The optional invite feature stores an anonymous random ID for your installation, your invite code, and a record
+of which anonymous ID entered which code, in Google Firebase. To have it deleted:</p>
 <ul>
 <li>Open the game and the invite window (Last Fire: the minigun button on the title screen;
 Hot Pursuit Zero: the Bulldozer in the garage or the button on the home screen) and note
 <strong>your code</strong>.</li>
-<li>Email <a href="mailto:sixstrokesstudio@gmail.com?subject=Delete%20my%20data">sixstrokesstudio@gmail.com</a>
+<li>E-mail <a href="mailto:sixstrokesstudio@gmail.com?subject=Delete%20my%20data">sixstrokesstudio@gmail.com</a>
 with the subject “Delete my data”, the name of the game and your code.</li>
-<li>We delete your code, the anonymous ID it belongs to and every redemption record linked to it
-within 30 days and reply when it’s done. Nothing is kept after that.</li>
+<li>We delete your code, the anonymous ID it belongs to and every redemption record linked to it. Nothing is kept
+after that.</li>
 </ul>
 <p>Deleting this data doesn’t take away a minigun or Bulldozer you already unlocked on your
 device, but the code stops working for new friends.</p>
 
-<h2>Game progress</h2>
-<p>Your progress and settings are stored only on your device. Uninstall the game, or clear its
-data in Android Settings → Apps, to delete them. We have no copy.</p>
+<h3 id="last-fire-stats">Last Fire: play statistics</h3>
+<p>Last Fire also sends a few anonymous play statistics (for example the wave reached and how a run ended) with a
+random ID made by the app. That ID isn’t linked to you, your invite code or your device’s advertising ID, so we
+can’t tell which records are yours. Uninstalling the game stops them; while you are offline nothing is sent.</p>
 
-<h2 id="exfil-rivals">Exfil 2088: Rivals online data</h2>
-<p>Exfil 2088: Rivals keeps a cloud copy of your progress and your leaderboard entry (operator name and rating) on
-Unity Gaming Services, under an anonymous player ID. To delete them, e-mail
-<a href="mailto:sixstrokesstudio@gmail.com">sixstrokesstudio@gmail.com</a> with the subject “Delete my Exfil data” and your
-operator name as it appears on the leaderboard. We delete the cloud save and leaderboard entry within 30 days and confirm by
-e-mail. Uninstalling removes the copy on your device.</p>
+<h2 id="neon-crush">Neon Crush: gameplay analytics</h2>
+<p>Neon Crush collects anonymous gameplay data through Unity Analytics only if you agreed to it when the game
+first asked. You can turn it off, or delete what was collected, in the game: <strong>Help → Analytics → Delete my
+data</strong>. The game then asks Unity to delete the data for your installation and stops collecting.</p>
+
+<h2 id="on-device">Progress on your device</h2>
+<p>In every game, your progress and settings are saved on your device. Uninstall the game to delete them, or clear
+its data: on Android in Settings → Apps → the game → Storage → Clear storage; on iPhone or iPad, delete the app.
+Apart from what is listed above, we have no copy.</p>
 
 <h2>Purchases</h2>
-<p>Purchases are handled by Google Play; we never receive your payment details. Your purchase
-history is managed in your Google account (Google Play → Payments &amp; subscriptions).</p>
+<p>Purchases are handled by Google Play or the App Store; we never receive your payment details, only a
+confirmation of what was bought. Your purchase history is kept in your Google account (Google Play → Payments
+&amp; subscriptions) or your Apple account (App Store → your account → Purchase History).</p>
+
+<h2>Advertising data</h2>
+<p>Games with ads show them through Google AdMob, which acts as an independent controller. Exfil 2088: Rivals and
+AI Slop: PvP Battle have no ads. You can reset or delete your advertising ID on Android in Settings → Google → Ads,
+limit tracking on iPhone in Settings → Privacy &amp; Security → Tracking, and manage data Google holds at
+<a href="https://myaccount.google.com/data-and-privacy">myaccount.google.com</a>.</p>
 
 <h2 id="website">This website</h2>
 <p>The website counts page visits anonymously: for each visit it stores only the page address, the date, the
@@ -96,13 +129,12 @@ once it has gone out. To be removed earlier, write to
 <a href="mailto:sixstrokesstudio@gmail.com">sixstrokesstudio@gmail.com</a> from that address and it is deleted
 within 30 days.</p>
 
-<h2>Advertising data</h2>
-<p>Ads are served by Google AdMob, which acts as an independent controller. You can reset or delete
-your advertising ID in Android Settings → Google → Ads, and manage data Google holds at
-<a href="https://myaccount.google.com/data-and-privacy">myaccount.google.com</a>.</p>
-
-<footer><a href="/">Six Strokes Studio</a> · <a href="/last-fire-privacy/">Last Fire privacy</a> ·
-<a href="/hot-pursuit-zero-privacy/">Hot Pursuit Zero privacy</a></footer>
+<footer><a href="/">Six Strokes Studio</a> · Privacy policies:
+<a href="/exfil-rivals-privacy/">Exfil 2088: Rivals</a> ·
+<a href="/ai-slop-privacy/">AI Slop: PvP Battle</a> ·
+<a href="/last-fire-privacy/">Last Fire</a> ·
+<a href="/hot-pursuit-zero-privacy/">Hot Pursuit Zero</a> ·
+<a href="/neon-crush-privacy/">Neon Crush</a>. Every other game’s policy is linked from its Google Play or App Store page.</footer>
 </div>
 <script>/* Anonymous visit count for the studio's own stats: page path, day, referring site, time zone and browser language; no cookies, no IP stored. */
 (function(){try{if(localStorage.getItem('sss-no-track'))return}catch(e){}

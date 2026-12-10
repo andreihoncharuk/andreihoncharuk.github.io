@@ -8,6 +8,19 @@
 <meta name="theme-color" content="#05070d">
 <title>Six Strokes Studio</title>
 <meta name="description" content="Six Strokes Studio - small, hand-made games. Exfil 2088: Rivals, an online extraction shooter, is coming in December.">
+<style>.i18n-wait body{visibility:hidden}</style>
+<script>/* Language: a choice saved on this device, else the browser's own language (when it isn't English), else the
+   language of the visitor's region, read from the browser's time zone; English otherwise. While another language's
+   text loads the page stays hidden, for 1.5 s at most. */
+(function(){var L='en es pt fr de it pl tr id uk ru zh ja ko'.split(' '),T={"pt":"Africa/Bissau Africa/Luanda Africa/Maputo Africa/Sao_Tome America/Araguaina America/Bahia America/Belem America/Boa_Vista America/Campo_Grande America/Cuiaba America/Eirunepe America/Fortaleza America/Maceio America/Manaus America/Noronha America/Porto_Velho America/Recife America/Rio_Branco America/Santarem America/Sao_Paulo Atlantic/Azores Atlantic/Cape_Verde Atlantic/Madeira Brazil/East Brazil/West Europe/Lisbon Portugal","es":"Africa/Ceuta Africa/Malabo America/Argentina/Buenos_Aires America/Argentina/Catamarca America/Argentina/Cordoba America/Argentina/Jujuy America/Argentina/La_Rioja America/Argentina/Mendoza America/Argentina/Rio_Gallegos America/Argentina/Salta America/Argentina/San_Juan America/Argentina/San_Luis America/Argentina/Tucuman America/Argentina/Ushuaia America/Asuncion America/Bahia_Banderas America/Bogota America/Buenos_Aires America/Cancun America/Caracas America/Chihuahua America/Ciudad_Juarez America/Cordoba America/Costa_Rica America/Coyhaique America/El_Salvador America/Guatemala America/Guayaquil America/Havana America/Hermosillo America/La_Paz America/Lima America/Managua America/Matamoros America/Mazatlan America/Merida America/Mexico_City America/Monterrey America/Montevideo America/Ojinaga America/Panama America/Punta_Arenas America/Santiago America/Santo_Domingo America/Tegucigalpa America/Tijuana Atlantic/Canary Europe/Madrid Mexico/General Pacific/Easter Pacific/Galapagos","de":"Europe/Berlin Europe/Busingen Europe/Vaduz Europe/Vienna Europe/Zurich","fr":"Africa/Abidjan Africa/Bamako Africa/Brazzaville Africa/Conakry Africa/Dakar Africa/Libreville Africa/Lome Africa/Niamey Africa/Ouagadougou Africa/Porto-Novo Europe/Monaco Europe/Paris","ru":"Asia/Almaty Asia/Anadyr Asia/Aqtau Asia/Aqtobe Asia/Atyrau Asia/Barnaul Asia/Bishkek Asia/Chita Asia/Irkutsk Asia/Kamchatka Asia/Khandyga Asia/Krasnoyarsk Asia/Magadan Asia/Novokuznetsk Asia/Novosibirsk Asia/Omsk Asia/Oral Asia/Qostanay Asia/Qyzylorda Asia/Sakhalin Asia/Srednekolymsk Asia/Tomsk Asia/Ust-Nera Asia/Vladivostok Asia/Yakutsk Asia/Yekaterinburg Europe/Astrakhan Europe/Kaliningrad Europe/Kirov Europe/Minsk Europe/Moscow Europe/Samara Europe/Saratov Europe/Ulyanovsk Europe/Volgograd W-SU","zh":"Asia/Chongqing Asia/Chungking Asia/Harbin Asia/Hong_Kong Asia/Macau Asia/Shanghai Asia/Taipei Asia/Urumqi PRC ROC","id":"Asia/Jakarta Asia/Jayapura Asia/Makassar Asia/Pontianak Asia/Ujung_Pandang","it":"Europe/Rome Europe/San_Marino Europe/Vatican","ja":"Asia/Tokyo Japan","ko":"Asia/Seoul ROK","pl":"Europe/Warsaw Poland","uk":"Europe/Kiev Europe/Kyiv Europe/Simferopol Europe/Uzhgorod Europe/Zaporozhye","tr":"Asia/Istanbul Europe/Istanbul"},l='',d=document.documentElement;
+try{l=localStorage.getItem('sss-lang')||''}catch(e){}
+if(L.indexOf(l)<0){l='';var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<n.length;i++){var b=String(n[i]).toLowerCase().split('-')[0];if(b==='en')break;if(L.indexOf(b)>=0){l=b;break}}
+if(!l){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(z)for(var k in T)if((' '+T[k]+' ').indexOf(' '+z+' ')>=0){l=k;break}}}
+l=l||'en';window.SSS_LANG=l;d.lang=l==='zh'?'zh-Hans':l;
+if(l!=='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},1500);
+window.SSS_DICT=fetch('/i18n/'+l+'.json').then(function(r){if(!r.ok)throw 0;return r.json()});window.SSS_DICT.catch(function(){})}})();</script>
 <meta property="og:title" content="Six Strokes Studio">
 <meta property="og:description" content="Exfil 2088: Rivals is coming soon. Get a launch-day email.">
 <meta property="og:image" content="https://andreihoncharuk.github.io/img/feature/exfil-rivals.png">
@@ -622,6 +635,18 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
 }
 @media(max-width:380px){:is(.bar,.first) .h-brand .h-b-more{display:none}
 }
+
+/* language switcher */
+.lang-sw{position:relative;flex:none}
+.lang-btn{display:flex;align-items:center;gap:.45rem;height:2.5rem;padding:0 .8rem;font:600 .875rem/1 var(--body);letter-spacing:.04em;color:var(--ink);background:rgba(230,237,243,.08);border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{background:rgba(230,237,243,.16)}
+.lang-btn svg{width:1rem;height:1rem;flex:none}
+.lang-list{position:absolute;right:0;top:calc(100% + .6rem);z-index:60;margin:0;padding:.4rem;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20rem;max-width:calc(100vw - 2rem);background:#0b0f19;border:1px solid #28324a;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.lang-list[hidden]{display:none}
+.lang-list button{display:block;width:100%;text-align:left;padding:.6rem .75rem;font:500 .9375rem/1.2 var(--body);color:#e6edf3;background:none;border:0;cursor:pointer}
+.lang-list button:hover{background:rgba(230,237,243,.08)}
+.lang-list button[aria-current="true"]{color:#6cf5c7;background:rgba(108,245,199,.08)}
+.lang-btn:focus-visible,.lang-list button:focus-visible{outline:2px solid #6cf5c7;outline-offset:2px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-play" viewBox="0 0 20 22"><path d="M1.4.6a1.6 1.6 0 0 0-.7 1.4v18a1.6 1.6 0 0 0 .7 1.4l.1.1L11.6 11v-.2L1.5.6z"/><path d="M15 14.4 11.7 11v-.2L15 7.4l.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4l-4 2.2z"/><path d="M15.1 14.3 11.7 10.9 1.4 21.4c.4.4 1 .4 1.7 0l12-6.9"/><path d="M15.1 7.5 3.1.6C2.4.2 1.8.2 1.4.6l10.3 10.3z"/></symbol>
@@ -633,7 +658,8 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
 <header class="bar">
   <a class="h-brand" href="#top">Six Strokes<span class="h-b-more"> Studio</span></a>
   <nav aria-label="Sections"><a href="#field">Rivals</a><a href="#match">The match</a><a href="#dayone">Launch email</a><a href="#games">Our games</a><a href="#contact">Contact</a></nav>
-  <div class="h-clock" aria-hidden="true"><b data-phase id="phase">Drop in</b><time data-clock id="clock">0:00</time></div>
+  <div class="h-clock" aria-hidden="true" data-noi18n><b data-phase id="phase">Drop in</b><time data-clock id="clock">0:00</time></div>
+  <div class="lang-sw" data-noi18n><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>EN</span></button><ul class="lang-list" id="langList" hidden></ul></div>
   <div class="bar-line" aria-hidden="true"><i></i></div>
 </header>
 
@@ -746,7 +772,7 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
         <p>Follow <strong class="handle">@exfil.2088.rivals</strong> on TikTok or Instagram and leave your email. The day it&rsquo;s out we write once, with your own code: the LASER STORM super, the FRACTAL rifle and the STORM CORE backpack, unlocked from your first match.</p>
         <div class="follow"><a class="btn sm cut" href="https://www.tiktok.com/@exfil.2088.rivals" aria-label="Follow on TikTok"><svg aria-hidden="true" fill="currentColor"><use href="#i-tt"/></svg>TikTok</a><a class="btn sm cut" href="https://www.instagram.com/exfil.2088.rivals/" aria-label="Follow on Instagram"><svg aria-hidden="true" fill="currentColor"><use href="#i-ig"/></svg>Instagram</a></div>
         <div class="field"><input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Your email" autocomplete="email"><button class="btn hot cut" type="submit">Notify me</button></div>
-        <p class="fine" id="notifyMsg" role="status">One email at launch, with your code. No spam, never shared. <a href="/data-deletion/#launch-emails">Privacy</a></p>
+        <p class="fine" id="notifyMsg" role="status" data-noi18n>One email at launch, with your code. No spam, never shared. <a href="/data-deletion/#launch-emails">Privacy</a></p>
       </form>
     </div></div>
   </section>
@@ -848,7 +874,7 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
               <p class="desc">A knot of lines and a handful of pins. Drag them until nothing crosses. Crossing lines glow red; the moment the last one clears, the knot turns green.</p>
               <p class="d-links"><a class="btn play sm cut" href="https://play.google.com/store/apps/details?id=com.sixstrokes.unwind"><svg aria-hidden="true" fill="currentColor"><use href="#i-play"/></svg>Google Play</a><a class="btn sm cut" href="https://youtu.be/8IOAf1M4hXY"><svg aria-hidden="true" fill="currentColor"><use href="#i-yt"/></svg>Trailer</a><a class="pp" href="/unwind-privacy/">Privacy policy</a></p></div></li>
         </ol>
-        <aside class="preview" aria-live="polite"></aside>
+        <aside class="preview" aria-live="polite" data-noi18n></aside>
       </div>
     </div>
   </section>
@@ -869,17 +895,18 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
   </div>
 </footer>
 
-<dialog class="shotbox" id="shotbox" aria-label="Screenshot"><button class="sb-x" type="button" aria-label="Close">&times;</button><figure><img src="data:," alt=""><figcaption></figcaption></figure><button class="sb-prev" type="button" aria-label="Previous screenshot">&lsaquo;</button><button class="sb-next" type="button" aria-label="Next screenshot">&rsaquo;</button></dialog>
+<dialog class="shotbox" id="shotbox" aria-label="Screenshot"><button class="sb-x" type="button" aria-label="Close">&times;</button><figure><img src="data:," alt=""><figcaption data-noi18n></figcaption></figure><button class="sb-prev" type="button" aria-label="Previous screenshot">&lsaquo;</button><button class="sb-next" type="button" aria-label="Next screenshot">&rsaquo;</button></dialog>
 
 <script>/* Launch emails: the address goes to the game's Unity backend (Cloud Code "subscribe", Tools/promo in the game's
    repo), which mails everyone their own promo code on launch day, and to the studio's Firestore for the dashboard
    (create only; the owner alone can read it). Both key it by a hash of the address, so signing up twice keeps one entry. */
-(function(){var f=document.getElementById('notify');if(!f)return;var msg=document.getElementById('notifyMsg'),inp=f.email,btn=f.querySelector('button');
-function done(t){f.classList.add('done');msg.className='fine ok';msg.textContent=t;}
+(function(){var T=function(s){return(window.sssT||String)(s)};var f=document.getElementById('notify');if(!f)return;var msg=document.getElementById('notifyMsg'),inp=f.email,btn=f.querySelector('button');
+var last='';function done(t){last=t;f.classList.add('done');msg.className='fine ok';msg.textContent=T(t);}
+document.addEventListener('i18n:change',function(){if(last)msg.textContent=T(last)});
 try{if(localStorage.getItem('sss-er-notify'))done('You’re on the list. See you at launch!')}catch(e){}
 f.addEventListener('submit',function(e){e.preventDefault();var email=inp.value.trim().toLowerCase();
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>120){msg.className='fine bad';msg.textContent='Please enter a valid email address.';inp.focus();return}
-btn.disabled=true;btn.textContent='Sending…';
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>120){msg.className='fine bad';msg.textContent=T('Please enter a valid email address.');inp.focus();return}
+btn.disabled=true;btn.textContent=T('Sending…');
 var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r===location.hostname)r='';
 var P='2f8f9c6f-4c23-4962-b4a2-5b28f541809c';
 var unity=fetch('https://player-auth.services.api.unity.com/v1/authentication/anonymous',{method:'POST',headers:{'ProjectId':P,'UnityEnvironment':'production','Content-Type':'application/json'},body:'{}'})
@@ -893,11 +920,11 @@ return fetch('https://firestore.googleapis.com/v1/projects/six-strokes-games/dat
 body:JSON.stringify({fields:{email:{stringValue:email},game:{stringValue:'exfilrivals'},day:{stringValue:new Date().toISOString().slice(0,10)},ref:{stringValue:r.slice(0,120)}}})})})
 .catch(function(){});
 unity.then(function(o){
-if(o.reason==='bad'){btn.disabled=false;btn.textContent='Notify me';msg.className='fine bad';msg.textContent='Please enter a valid email address.';inp.focus();return}
-if(o.reason==='limit'){btn.disabled=false;btn.textContent='Notify me';msg.className='fine bad';msg.textContent='This browser already signed up a few addresses.';return}
+if(o.reason==='bad'){btn.disabled=false;btn.textContent=T('Notify me');msg.className='fine bad';msg.textContent=T('Please enter a valid email address.');inp.focus();return}
+if(o.reason==='limit'){btn.disabled=false;btn.textContent=T('Notify me');msg.className='fine bad';msg.textContent=T('This browser already signed up a few addresses.');return}
 try{localStorage.setItem('sss-er-notify','1')}catch(e){}
 done(o.ok?'You’re on the list. Your code comes by email the day Exfil 2088: Rivals is out.':'You’re already on the list. See you at launch!')})
-.catch(function(){btn.disabled=false;btn.textContent='Notify me';msg.className='fine bad';msg.textContent='Something went wrong. Please try again in a minute.'})});})();</script>
+.catch(function(){btn.disabled=false;btn.textContent=T('Notify me');msg.className='fine bad';msg.textContent=T('Something went wrong. Please try again in a minute.')})});})();</script>
 <script>/* Exfil screenshots: open full size in a dialog, step with the arrows (keys or buttons). Without <dialog> the links just open the image. */
 (function(){var box=document.getElementById('shotbox');if(!box||!box.showModal)return;
 var links=Array.prototype.slice.call(document.querySelectorAll('.shots a')),img=box.querySelector('img'),cap=box.querySelector('figcaption'),at=0;
@@ -913,8 +940,8 @@ box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(at-1);els
 var beats=[[0,'Drop in'],[22,'The horde'],[95,'Evac open'],[215,'The purge']];
 function tick(){queued=false;var max=root.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0,t=Math.round(p*240),name=beats[0][1];
 beats.forEach(function(b){if(t>=b[0])name=b[1]});root.style.setProperty('--p',p.toFixed(4));
-clock.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);phase.textContent=name;document.body.classList.toggle('purge',t>=215)}
-addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',tick);tick();})();</script>
+clock.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);phase.textContent=(window.sssT||String)(name);document.body.classList.toggle('purge',t>=215)}
+addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',tick);document.addEventListener('i18n:change',tick);tick();})();</script>
 <script>/* The drop: pixel rain drawn at a third of the resolution and scaled up, and a little parallax under the pointer. Both stay off with reduced motion. */
 (function(){var hero=document.querySelector('.drop'),cv=hero&&hero.querySelector('.rain');if(!cv||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var cx=cv.getContext('2d'),drops=[],w=0,h=0,on=true,S=3;
@@ -940,13 +967,14 @@ b.addEventListener('click',function(){pick(li);if(!wide.matches){var o=li.classL
 b.addEventListener('pointerenter',function(){if(wide.matches&&hover.matches)pick(li)});
 b.addEventListener('focus',function(){if(wide.matches)pick(li)})});
 document.addEventListener('games:filter',function(){if(cur&&cur.hidden){var first=items.filter(function(li){return!li.hidden})[0];if(first)pick(first)}});
-pick(items[0]);
+pick(items[0]);document.addEventListener('i18n:change',function(){if(cur){var c=cur;cur=null;pick(c)}});
 addEventListener('load',function(){items.forEach(function(li){var i=li.querySelector('.detail img');if(i)new Image().src=i.getAttribute('src')})});})();</script>
-<script>/* Anonymous visit count for the studio's own stats: page path, day and referring site only; no cookies, no IP stored. Local previews don't count. */
+<script>/* Anonymous visit count for the studio's own stats: page path, day, referring site, time zone and browser language; no cookies, no IP stored. Local previews don't count. */
 (function(){if(/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname))return;try{if(localStorage.getItem('sss-no-track'))return}catch(e){}
 var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r===location.hostname)r='';
+var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 fetch('https://firestore.googleapis.com/v1/projects/six-strokes-games/databases/(default)/documents/visits?key=AIzaSyCrIDt3inF5X2MwUu4r0uWN3l249s1qnqU',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
-body:JSON.stringify({fields:{page:{stringValue:location.pathname.slice(0,120)},day:{stringValue:new Date().toISOString().slice(0,10)},ref:{stringValue:r.slice(0,120)}}})}).catch(function(){});})();</script>
+body:JSON.stringify({fields:Object.assign({page:{stringValue:location.pathname.slice(0,120)},day:{stringValue:new Date().toISOString().slice(0,10)},ref:{stringValue:r.slice(0,120)},tz:{stringValue:z.slice(0,64)},lang:{stringValue:String(navigator.language||'').slice(0,35)}},window.SSS_LANG?{sl:{stringValue:window.SSS_LANG}}:{})})}).catch(function(){});})();</script>
 
 <script>/* Motion. The banner band plays like the Play banner come alive: the evac scene drifts and leans toward the mouse,
    the pad's light pulses, rain falls, shots flash and RIVALS glitches now and then. The mark's screen has slow pixel
@@ -1036,4 +1064,50 @@ add(canvasSystem(hero.querySelector('.dust'),hero,function(s){var ps=[];
     addEventListener('load',function(){go(id)})}
 })();
 </script>
+<script>/* Translations: every visible text, and alt, aria-label and title, is looked up by its English wording in
+   /i18n/<lang>.json; anything without an entry stays English. The header switcher saves the choice on this device
+   (localStorage "sss-lang"); the address never changes. */
+(function(){
+var LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['pl','Polski'],['tr','Türkçe'],['id','Bahasa Indonesia'],['uk','Українська'],['ru','Русский'],['zh','中文'],['ja','日本語'],['ko','한국어']];
+var DYN=['Language','Drop in','The horde','Evac open','The purge','Notify me','Sending…','Please enter a valid email address.','This browser already signed up a few addresses.','You’re on the list. See you at launch!','You’re already on the list. See you at launch!','You’re on the list. Your code comes by email the day Exfil 2088: Rivals is out.','Something went wrong. Please try again in a minute.'];
+var SKIP={SCRIPT:1,STYLE:1,svg:1,NOSCRIPT:1,TEMPLATE:1,TIME:1,CANVAS:1,IMG:1,INPUT:1,TEXTAREA:1,SELECT:1};
+var INL={STRONG:1,B:1,EM:1,I:1,A:1,BR:1,SMALL:1,SPAN:1,ABBR:1};
+var ATTRS=['alt','aria-label','title','placeholder'],LET=/\p{L}/u,root=document.documentElement;
+var dict={},cur='en',units=[],attrs=[],metas=[].slice.call(document.querySelectorAll('meta[name=description],meta[property="og:title"],meta[property="og:description"]')),title=document.title;
+function norm(s){return String(s).replace(/\s+/g,' ').trim()}
+function inl(el){for(var c=el.firstElementChild;c;c=c.nextElementSibling)if(!INL[c.tagName]||!inl(c))return false;return true}
+function direct(el){for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&LET.test(n.nodeValue))return true;return false}
+function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+  if(n.nodeType===3){if(LET.test(n.nodeValue))units.push({n:n,o:n.nodeValue})}
+  else if(n.nodeType===1&&!SKIP[n.tagName]&&!n.hasAttribute('data-noi18n')){if(n.firstElementChild&&direct(n)&&inl(n))units.push({n:n,o:n.innerHTML,h:1});else walk(n)}}}
+walk(document.body);
+var nm=document.getElementById('notifyMsg'),nmo=nm?nm.innerHTML:'';
+[].forEach.call(document.body.querySelectorAll('['+ATTRS.join('],[')+']'),function(e){if(e.closest('[data-noi18n]'))return;
+  ATTRS.forEach(function(a){var v=e.getAttribute(a);if(v&&LET.test(v))attrs.push({e:e,a:a,o:v})})});
+function tr(o){var k=norm(o);return cur!=='en'&&dict[k]||null}
+window.sssT=function(s){return tr(s)||s};
+window.SSS_STRINGS=function(){var out=[];function add(s){s=norm(s);if(s&&LET.test(s)&&out.indexOf(s)<0)out.push(s)}
+  add(title);if(nmo)add(nmo);metas.forEach(function(m){add(m.getAttribute('data-en')||m.content)});units.forEach(function(u){add(u.o)});attrs.forEach(function(u){add(u.o)});DYN.forEach(add);return out};
+function apply(l,d){cur=l;dict=d||{};
+  units.forEach(function(u){var t=tr(u.o);if(u.h)u.n.innerHTML=t||u.o;else u.n.nodeValue=t?u.o.match(/^\s*/)[0]+t+u.o.match(/\s*$/)[0]:u.o});
+  attrs.forEach(function(u){u.e.setAttribute(u.a,tr(u.o)||u.o)});
+  metas.forEach(function(m){if(!m.hasAttribute('data-en'))m.setAttribute('data-en',m.content);m.content=tr(m.getAttribute('data-en'))||m.getAttribute('data-en')});
+  if(nm&&nm.className==='fine')nm.innerHTML=tr(nmo)||nmo;
+  document.title=tr(title)||title;root.lang=l==='zh'?'zh-Hans':l;
+  btn.querySelector('span').textContent=l.toUpperCase();
+  var name=LANGS.filter(function(x){return x[0]===l})[0][1];btn.setAttribute('aria-label',window.sssT('Language')+': '+name);
+  [].forEach.call(list.querySelectorAll('button'),function(b){b.setAttribute('aria-current',b.getAttribute('data-l')===l?'true':'false')});
+  root.classList.remove('i18n-wait');document.dispatchEvent(new Event('i18n:change'))}
+var box=document.querySelector('.lang-sw'),btn=box.querySelector('.lang-btn'),list=box.querySelector('.lang-list');
+list.innerHTML=LANGS.map(function(x){return'<li><button type="button" lang="'+x[0]+'" data-l="'+x[0]+'">'+x[1]+'</button></li>'}).join('');
+function open(o){list.hidden=!o;btn.setAttribute('aria-expanded',o);if(o)(list.querySelector('[aria-current="true"]')||list.querySelector('button')).focus()}
+btn.addEventListener('click',function(){open(list.hidden)});
+document.addEventListener('click',function(e){if(!list.hidden&&!box.contains(e.target))open(false)});
+box.addEventListener('keydown',function(e){if(e.key==='Escape'&&!list.hidden){open(false);btn.focus()}});
+function load(l){if(l==='en')return Promise.resolve({});return fetch('/i18n/'+l+'.json').then(function(r){if(!r.ok)throw 0;return r.json()})}
+list.addEventListener('click',function(e){var b=e.target.closest('button[data-l]');if(!b)return;var l=b.getAttribute('data-l');
+  try{localStorage.setItem('sss-lang',l)}catch(x){}open(false);btn.focus();load(l).then(function(d){apply(l,d)}).catch(function(){apply('en',{})})});
+var first=window.SSS_LANG||'en';
+(first==='en'?Promise.resolve({}):(window.SSS_DICT||load(first))).then(function(d){apply(first,d)}).catch(function(){apply('en',{})});
+})();</script>
 </body></html>

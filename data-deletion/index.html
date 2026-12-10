@@ -77,12 +77,14 @@ e-mail. Uninstalling removes the copy on your device.</p>
 history is managed in your Google account (Google Play → Payments &amp; subscriptions).</p>
 
 <h2 id="website">This website</h2>
-<p>The website counts page visits anonymously: for each visit it stores only the page address, the date and the
-name of the site you came from (if any). No cookies, no IP address and nothing that identifies you is stored, so
-there is nothing to delete.</p>
+<p>The website counts page visits anonymously: for each visit it stores only the page address, the date, the
+name of the site you came from (if any), your browser's time zone and language (to see roughly which countries
+visitors come from) and the language the page was shown in. No cookies, no IP address and nothing that identifies
+you is stored, so there is nothing to delete.</p>
 <p>The website sets no cookies and loads no ads, trackers or embedded videos; its fonts and images come from this
-site itself. The only thing it keeps in your browser is a note that you already signed up for the launch email, so
-the form doesn't ask again. Links to Google Play, YouTube, TikTok and Instagram take you to those sites, where their
+site itself. It picks the page's language from your browser's language or time zone. The only things it keeps in
+your browser are the language you chose in the language menu, if you did, and a note that you already signed up for
+the launch email, so the form doesn't ask again. Links to Google Play, YouTube, TikTok and Instagram take you to those sites, where their
 own privacy policies apply.</p>
 
 <h2 id="launch-emails">Launch emails</h2>
@@ -102,10 +104,11 @@ your advertising ID in Android Settings → Google → Ads, and manage data Goog
 <footer><a href="/">Six Strokes Studio</a> · <a href="/last-fire-privacy/">Last Fire privacy</a> ·
 <a href="/hot-pursuit-zero-privacy/">Hot Pursuit Zero privacy</a></footer>
 </div>
-<script>/* Anonymous visit count for the studio's own stats: page path, day and referring site only; no cookies, no IP stored. */
+<script>/* Anonymous visit count for the studio's own stats: page path, day, referring site, time zone and browser language; no cookies, no IP stored. */
 (function(){try{if(localStorage.getItem('sss-no-track'))return}catch(e){}
 var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r===location.hostname)r='';
+var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 fetch('https://firestore.googleapis.com/v1/projects/six-strokes-games/databases/(default)/documents/visits?key=AIzaSyCrIDt3inF5X2MwUu4r0uWN3l249s1qnqU',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
-body:JSON.stringify({fields:{page:{stringValue:location.pathname.slice(0,120)},day:{stringValue:new Date().toISOString().slice(0,10)},ref:{stringValue:r.slice(0,120)}}})}).catch(function(){});})();</script>
+body:JSON.stringify({fields:Object.assign({page:{stringValue:location.pathname.slice(0,120)},day:{stringValue:new Date().toISOString().slice(0,10)},ref:{stringValue:r.slice(0,120)},tz:{stringValue:z.slice(0,64)},lang:{stringValue:String(navigator.language||'').slice(0,35)}},window.SSS_LANG?{sl:{stringValue:window.SSS_LANG}}:{})})}).catch(function(){});})();</script>
 </body>
 </html>

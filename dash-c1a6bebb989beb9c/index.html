@@ -58,6 +58,15 @@ button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line
 .tip b{display:block;color:var(--me);margin-bottom:2px}
 .tip div{display:flex;justify-content:space-between;gap:16px}
 .tip span{color:var(--me);font-variant-numeric:tabular-nums}
+.donut{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut svg{width:170px;height:170px;display:block;overflow:visible}
+.donut path{cursor:default;transition:opacity .15s}
+.donut svg:hover path{opacity:.45}.donut svg path:hover{opacity:1}
+.dleg{width:100%;font-size:14px}
+.dleg td:first-child{width:18px}.dleg i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}
+.dleg td.p{text-align:right;color:var(--dim);width:52px;font-variant-numeric:tabular-nums}
+.dtip{position:fixed;pointer-events:none;display:none;z-index:9;background:#000;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.dtip b{color:var(--me)}
 .tl table{table-layout:fixed}
 .tl td{overflow-wrap:anywhere}
 .tl td.t{width:52px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -107,6 +116,11 @@ td{overflow-wrap:anywhere}
         <h2>Languages · 30 days</h2>
         <table id="langs"></table>
         <p class="note">Browser language, and in brackets the language the home page opened in.</p>
+      </div>
+      <div class="card">
+        <h2>Country share · 30 days</h2>
+        <div class="donut" id="donut"></div>
+        <div class="dtip" id="dtip"></div>
       </div>
       <div class="wide">
         <div class="card dayrow">
@@ -246,6 +260,34 @@ function timeline(list) {
     + `<td title="${esc(v.page)}">${esc(short(v.page))}</td><td class="r" title="${esc(v.ref)}">${esc(short(v.ref || 'direct / app'))}</td></tr>`).join('') + '</table>' : '<p class="note">No visits on this day</p>';
 }
 
+// Share of visits by country (last 30 days): top 5 in fixed colour order, the rest folded into "Other".
+const DCOL = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'], DOTHER = '#5b6478';
+function donut(rows, total) {
+  const el = $('donut'), tip = $('dtip');
+  if (!total) { el.innerHTML = '<p class="note">No data yet</p>'; return; }
+  const parts = rows.slice(0, 5).map(([k, n], i) => ({ k, n, c: DCOL[i] }));
+  const rest = rows.slice(5).reduce((s, r) => s + r[1], 0);
+  if (rest) parts.push({ k: `Other (${rows.length - 5})`, n: rest, c: DOTHER });
+  const R = 80, r = 52, cx = 85, cy = 85, gap = parts.length > 1 ? 0.03 : 0;   // gap: a thin slice of background between segments
+  const pt = (a, rad) => `${(cx + rad * Math.sin(a)).toFixed(2)} ${(cy - rad * Math.cos(a)).toFixed(2)}`;
+  let a0 = 0;
+  const pct = n => (100 * n / total).toFixed(n * 1000 < total ? 1 : 0) + '%';
+  const paths = parts.map(p => {
+    const sweep = 2 * Math.PI * p.n / total, s0 = a0 + gap / 2, s1 = a0 + sweep - gap / 2; a0 += sweep;
+    if (parts.length === 1) return `<circle cx="${cx}" cy="${cy}" r="${(R + r) / 2}" fill="none" stroke="${p.c}" stroke-width="${R - r}"/>`;
+    const big = s1 - s0 > Math.PI ? 1 : 0;
+    return `<path fill="${p.c}" data-k="${esc(p.k)}" data-n="${p.n}" data-p="${pct(p.n)}" d="M${pt(s0, R)} A${R} ${R} 0 ${big} 1 ${pt(s1, R)} L${pt(s1, r)} A${r} ${r} 0 ${big} 0 ${pt(s0, r)}Z"/>`;
+  }).join('');
+  el.innerHTML = `<svg viewBox="0 0 170 170" role="img" aria-label="Visits by country, last 30 days">${paths}
+    <text x="${cx}" y="${cy + 4}" text-anchor="middle" style="font-size:28px;font-weight:600;fill:var(--ink)">${total}</text>
+    <text x="${cx}" y="${cy + 22}" text-anchor="middle" style="font-size:12px;fill:var(--dim)">visits</text></svg>
+    <table class="dleg">${parts.map(p => `<tr><td><i style="background:${p.c}"></i></td><td>${esc(p.k)}</td><td class="n">${p.n}</td><td class="p">${pct(p.n)}</td></tr>`).join('')}</table>`;
+  el.querySelectorAll('path').forEach(g => {
+    g.onmousemove = e => { tip.innerHTML = `${esc(g.dataset.k)}: <b>${esc(g.dataset.n)}</b> · ${esc(g.dataset.p)}`; tip.style.display = 'block'; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; };
+    g.onmouseleave = () => tip.style.display = 'none';
+  });
+}
+
 function table(el, rows) {
   el.innerHTML = rows.length ? rows.map(([k, n]) => `<tr><td title="${esc(k)}">${esc(short(k))}</td><td class="n">${n}</td></tr>`).join('') : '<tr><td class="note">No data yet</td></tr>';
 }
@@ -296,6 +338,7 @@ async function load() {
       const l = (v.lang || '?') + (v.sl ? ` (${v.sl})` : ''); byLang[l] = (byLang[l] || 0) + 1; });
     table($('countries'), Object.entries(byCountry).sort((a, b) => b[1] - a[1]).slice(0, 20));
     table($('langs'), Object.entries(byLang).sort((a, b) => b[1] - a[1]).slice(0, 20));
+    donut(Object.entries(byCountry).sort((a, b) => b[1] - a[1]), geo.length);
     const old = list.length - geo.length;
     $('geoNote').textContent = old ? `${old} visit${old === 1 ? '' : 's'} from before 10 Dec have no region and aren't counted here.` : '';
 

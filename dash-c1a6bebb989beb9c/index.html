@@ -184,6 +184,14 @@ td{overflow-wrap:anywhere}
         </div>
         <p class="note" id="xPackNote"></p>
       </div>
+      <div class="card">
+        <h2>Promo-code pack</h2>
+        <div class="kpis">
+          <div class="kpi"><b id="xPromo">–</b><span>players who redeemed a code</span></div>
+          <div class="kpi"><b id="xAnyPack">–</b><span>players with either pack</span></div>
+        </div>
+        <p class="note" id="xPromoNote"></p>
+      </div>
     </div>
     <div class="grid panel" data-tab="site">
       <div class="card">
@@ -518,6 +526,11 @@ async function exfil() {
   const owners = players.filter(p => p.pack).length;
   $('xPack').textContent = owners; $('xPackPct').textContent = pct(owners, players.length);
   const veterans = players.filter(p => (p.matches || 0) >= 10);
+  const promo = players.filter(p => p.promo).length, both = players.filter(p => p.pack && p.promo).length;
+  const known = players.filter(p => 'promo' in p).length;
+  $('xPromo').textContent = promo; $('xAnyPack').textContent = players.filter(p => p.pack || p.promo).length;
+  $('xPromoNote').textContent = `LASER STORM and the FRACTAL, from a website or direct-message code. ${both} player${both === 1 ? ' has' : 's have'} both packs.`
+    + (known < players.length ? ` ${players.length - known} player${players.length - known === 1 ? ' is' : 's are'} on a build that doesn't report codes yet.` : '');
   $('xPackNote').textContent = veterans.length ? `Among players with 10 or more matches: ${pct(veterans.filter(p => p.pack).length, veterans.length)}.` : '';
 }
 

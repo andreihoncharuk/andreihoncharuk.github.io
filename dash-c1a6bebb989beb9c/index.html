@@ -27,7 +27,7 @@ h2{font-size:16px;color:var(--me);margin:0 0 12px;letter-spacing:.03em;text-tran
 .kpi span{color:var(--dim);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:5px 0;border-bottom:1px solid var(--line)}
-td.n{text-align:right;color:var(--me);font-variant-numeric:tabular-nums}
+td.n{text-align:right;color:var(--me);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px}
 .bar{flex:1;background:var(--me);border-radius:3px 3px 0 0;min-height:2px;position:relative}
 .bar:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:12px;padding:2px 6px;border-radius:4px;white-space:nowrap}
@@ -36,6 +36,10 @@ button{font:inherit;background:var(--me);color:#05070d;border:0;border-radius:10
 button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line);padding:6px 12px;font-size:13px}
 .note{color:var(--dim);font-size:13px;margin-top:10px}
 .err{color:var(--warn)}
+.live{color:var(--me)}
+#xHead .bars{height:110px}
+#xHours{height:90px}
+td.s{color:var(--dim);text-align:right;width:56px;font-variant-numeric:tabular-nums}
 #app[hidden],#gate[hidden]{display:none}
 .wide{grid-column:1/-1}
 .tl{max-height:420px;overflow-y:auto;padding-right:16px}
@@ -88,6 +92,83 @@ td{overflow-wrap:anywhere}
 
   <div id="app" hidden>
     <div class="grid">
+      <div class="wide card" id="xHead">
+        <h2>Exfil 2088: Rivals · players</h2>
+        <div class="kpis">
+          <div class="kpi"><b id="xOnline" class="live">–</b><span>online now</span></div>
+          <div class="kpi"><b id="xAll">–</b><span>players, all time</span></div>
+          <div class="kpi"><b id="xNew">–</b><span>new today</span></div>
+          <div class="kpi"><b id="xDau">–</b><span>active today</span></div>
+          <div class="kpi"><b id="xWau">–</b><span>active, 7 days</span></div>
+          <div class="kpi"><b id="xMau">–</b><span>active, 30 days</span></div>
+        </div>
+        <div class="bars" id="xBars"></div>
+        <div class="axis"><span id="xFrom"></span><span>matches per day, 30 days (hover for players and new players)</span><span id="xTo"></span></div>
+      </div>
+      <div class="card">
+        <h2>Online now · what they're doing</h2>
+        <table id="xNow"></table>
+        <p class="note">Seen in the last 5 minutes with the game open. Phones report every 3 minutes and whenever they move between screens.</p>
+      </div>
+      <div class="card">
+        <h2>Modes · 30 days</h2>
+        <table id="xModes"></table>
+        <p class="note" id="xKinds"></p>
+      </div>
+      <div class="card">
+        <h2>Hero levels</h2>
+        <table id="xLevels"></table>
+        <p class="note" id="xLevelNote"></p>
+      </div>
+      <div class="card">
+        <h2>Matches · 30 days</h2>
+        <div class="kpis">
+          <div class="kpi"><b id="xMatches">–</b><span>matches</span></div>
+          <div class="kpi"><b id="xLen">–</b><span>average length</span></div>
+          <div class="kpi"><b id="xOut">–</b><span>got out</span></div>
+          <div class="kpi"><b id="xQuit">–</b><span>left early</span></div>
+        </div>
+        <p class="note" id="xPer"></p>
+      </div>
+      <div class="card">
+        <h2>Coming back</h2>
+        <table id="xRet"></table>
+        <p class="note">Of the players who started at least 1 / 7 days ago, how many played a match again that many days after their first day.</p>
+      </div>
+      <div class="card">
+        <h2>Online matchmaking · 30 days</h2>
+        <table id="xMm"></table>
+        <p class="note">Online matches fill with bots when not enough people are queuing. Few people per match means the queue is thin.</p>
+      </div>
+      <div class="card">
+        <h2>Busiest hours · 30 days</h2>
+        <div class="bars" id="xHours"></div>
+        <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <p class="note">Matches by the hour they ended, in this browser's time zone.</p>
+      </div>
+      <div class="card">
+        <h2>Weapons · 30 days</h2>
+        <table id="xGuns"></table>
+        <p class="note">Matches played with each, and how often those got out.</p>
+      </div>
+      <div class="card">
+        <h2>Platforms and versions</h2>
+        <table id="xPlat"></table>
+        <p class="note err" id="xOld"></p>
+      </div>
+      <div class="card">
+        <h2>Regions and languages</h2>
+        <table id="xRegion"></table>
+        <p class="note">The phone's region setting and the game's language.</p>
+      </div>
+      <div class="card">
+        <h2>Vanguard Pack</h2>
+        <div class="kpis">
+          <div class="kpi"><b id="xPack">–</b><span>players who own it</span></div>
+          <div class="kpi"><b id="xPackPct">–</b><span>of all players</span></div>
+        </div>
+        <p class="note" id="xPackNote"></p>
+      </div>
       <div class="card">
         <h2>Website visits</h2>
         <div class="kpis">
@@ -310,6 +391,111 @@ async function launchEmails() {
     + `<td>${esc(s.email)}</td><td class="r" title="${esc(s.ref)}">${esc(short(s.ref || 'direct / app'))}</td></tr>`).join('') + '</table>' : '<p class="note">No sign-ups yet</p>';
 }
 
+// Exfil 2088: Rivals players (Game.Telemetry in the game): one document per install in exfilPlayers, rewritten
+// every few minutes while the game is open, and one per finished match in exfilMatches. Only phones' release
+// builds send; plat 'test' is a rules check made while setting up.
+const MODE = { 'evac/solo': 'Evacuation · solo', 'evac/squads': 'Evacuation · squads', 'lastout/solo': 'Last one out · solo', 'lastout/squads': 'Last one out · squads' };
+const DOING = { match: 'In a match', prep: 'Match selection', queue: 'Waiting for a match', results: 'Results', menu: 'Main menu' };
+const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
+const table3 = (el, rows, empty = 'No data yet') => el.innerHTML = rows.length
+  ? rows.map(([k, n, s]) => `<tr><td title="${esc(k)}">${esc(short(k))}</td><td class="n">${n}</td><td class="s">${s ?? ''}</td></tr>`).join('')
+  : `<tr><td class="note">${empty}</td></tr>`;
+const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);   // stored days are UTC
+async function exfil() {
+  const now = Date.now(), today = new Date(), from = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29);
+  const utcFrom = new Date(from - 864e5).toISOString().slice(0, 10);
+  const [ps, ms] = await Promise.all([getDocs(collection(db, 'exfilPlayers')), getDocs(query(collection(db, 'exfilMatches'), where('day', '>=', utcFrom)))]);
+  const players = ps.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.plat !== 'test').map(p => ({ ...p, at: p.seen?.toDate?.() || new Date(0) }));
+  // `at` is the server's time the match was sent (when it ended)
+  const matches = ms.docs.map(d => d.data()).filter(m => m.plat !== 'test').map(m => ({ ...m, when: m.at?.toDate?.() || new Date(Date.parse(m.day + 'T12:00:00Z')) }));
+  const recent = matches.filter(m => m.when >= from);
+
+  // the headline numbers
+  const online = players.filter(p => now - p.at < 5 * 6e4 && p.st !== 'away');
+  const ago = n => players.filter(p => now - p.at < n * 864e5).length;
+  const utcToday = new Date().toISOString().slice(0, 10);
+  $('xOnline').textContent = online.length; $('xAll').textContent = players.length;
+  $('xNew').textContent = players.filter(p => p.first === utcToday).length;
+  $('xDau').textContent = players.filter(p => day(p.at) === day(today)).length; $('xWau').textContent = ago(7); $('xMau').textContent = ago(30);
+
+  // matches per local day, with the players who played and the new players
+  const days = [...Array(30)].map((_, i) => day(new Date(from.getFullYear(), from.getMonth(), from.getDate() + i)));
+  const per = {}, who = {}, fresh = {};
+  recent.forEach(m => { const d = day(m.when); per[d] = (per[d] || 0) + 1; (who[d] = who[d] || new Set()).add(m.inst); });
+  players.forEach(p => { if (p.first) fresh[p.first] = (fresh[p.first] || 0) + 1; });
+  const max = Math.max(1, ...days.map(d => per[d] || 0));
+  $('xBars').innerHTML = days.map(d => `<div class="bar" style="height:${(100 * (per[d] || 0) / max).toFixed(1)}%" data-t="${d}: ${per[d] || 0} matches, ${who[d]?.size || 0} players, ${fresh[d] || 0} new"></div>`).join('');
+  $('xFrom').textContent = days[0]; $('xTo').textContent = days[29];
+
+  // online now, by what they're doing; in a match, by the mode they picked
+  const now1 = {};
+  online.forEach(p => { const k = p.st === 'match' ? 'In a match · ' + (MODE[p.mode + '/' + p.team] || p.mode) : DOING[p.st] || p.st; now1[k] = (now1[k] || 0) + 1; });
+  table3($('xNow'), Object.entries(now1).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, n, pct(n, online.length)]), 'Nobody right now');
+
+  // modes, and bots / online / LAN
+  const byMode = {}, byKind = {};
+  recent.forEach(m => { const k = MODE[m.mode + '/' + m.team] || m.mode; byMode[k] = (byMode[k] || 0) + 1; byKind[m.kind] = (byKind[m.kind] || 0) + 1; });
+  table3($('xModes'), Object.entries(byMode).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, n, pct(n, recent.length)]));
+  $('xKinds').textContent = recent.length ? `Against bots ${pct(byKind.bots || 0, recent.length)}, online ${pct(byKind.online || 0, recent.length)}, LAN ${pct(byKind.lan || 0, recent.length)}.` : '';
+
+  // hero levels, in bands
+  const bands = [[1, 4], [5, 9], [10, 19], [20, 29], [30, 49], [50, 74], [75, 99], [100, 1e9]];
+  const lv = players.map(p => p.lvl || 1).sort((a, b) => a - b);
+  table3($('xLevels'), bands.map(([a, b]) => [b > 1e8 ? `${a}+` : `${a}–${b}`, lv.filter(l => l >= a && l <= b).length]).filter(r => r[1]).map(([k, n]) => [k, n, pct(n, lv.length)]));
+  $('xLevelNote').textContent = lv.length ? `Middle player: level ${lv[Math.floor(lv.length / 2)]}. Highest: ${lv[lv.length - 1]}.` : '';
+
+  // matches
+  const avg = (list, f) => list.length ? list.reduce((s, x) => s + f(x), 0) / list.length : 0;
+  $('xMatches').textContent = recent.length;
+  const len = avg(recent, m => m.secs || 0);
+  $('xLen').textContent = recent.length ? `${Math.floor(len / 60)}:${String(Math.round(len % 60)).padStart(2, '0')}` : '–';
+  const evac = recent.filter(m => m.mode === 'evac');
+  $('xOut').textContent = pct(evac.filter(m => m.out).length, evac.length);
+  $('xQuit').textContent = pct(recent.filter(m => m.quit).length, recent.length);
+  const playedBy = new Set(recent.map(m => m.inst)).size;
+  $('xPer').textContent = recent.length ? `${(recent.length / Math.max(1, playedBy)).toFixed(1)} matches per player who played. Kills ${avg(recent, m => m.kills || 0).toFixed(1)} and infected ${avg(recent, m => m.zeds || 0).toFixed(1)} a match; ${avg(recent, m => m.xp || 0).toFixed(0)} XP a match. "Got out" counts Evacuation matches only.` : '';
+
+  // coming back: day 1 and day 7, from each player's first day and the days they finished a match (UTC days)
+  const played = {};
+  matches.forEach(m => (played[m.inst] = played[m.inst] || new Set()).add(m.day));
+  const ret = n => { const c = players.filter(p => p.first && addDays(p.first, n) <= utcToday && p.first >= utcFrom); return [c.filter(p => played[p.id]?.has(addDays(p.first, n))).length, c.length]; };
+  const [r1, c1] = ret(1), [r7, c7] = ret(7);
+  table3($('xRet'), [['Next day', pct(r1, c1), `of ${c1}`], ['A week later', pct(r7, c7), `of ${c7}`]]);
+
+  // online matchmaking
+  const onl = recent.filter(m => m.kind === 'online');
+  table3($('xMm'), onl.length ? [['Online matches', onl.length], ['People per match', avg(onl, m => m.humans || 1).toFixed(1)],
+    ['Matches with another person', pct(onl.filter(m => (m.humans || 1) > 1).length, onl.length)], ['Average wait', Math.round(avg(onl, m => m.wait || 0)) + ' s']] : []);
+
+  // busiest hours, local time
+  const hrs = Array(24).fill(0); recent.forEach(m => hrs[m.when.getHours()]++);
+  const hmax = Math.max(1, ...hrs);
+  $('xHours').innerHTML = hrs.map((n, h) => `<div class="bar" style="height:${(100 * n / hmax).toFixed(1)}%" data-t="${String(h).padStart(2, '0')}:00 · ${n} matches"></div>`).join('');
+
+  // weapons
+  const guns = {};
+  recent.forEach(m => { const g = guns[m.weapon || '?'] = guns[m.weapon || '?'] || [0, 0, 0]; g[0]++; if (m.mode === 'evac') { g[1]++; if (m.out) g[2]++; } });
+  table3($('xGuns'), Object.entries(guns).sort((a, b) => b[1][0] - a[1][0]).slice(0, 12).map(([k, g]) => [k, g[0], pct(g[2], g[1])]));
+
+  // platforms and versions; players still on an older network version can't meet the newer ones online
+  const plat = {}, newest = Math.max(0, ...players.map(p => p.net || 0));
+  players.forEach(p => { const k = `${p.plat === 'ios' ? 'iPhone' : p.plat === 'android' ? 'Android' : p.plat} ${p.v}`; plat[k] = (plat[k] || 0) + 1; });
+  table3($('xPlat'), Object.entries(plat).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, n, pct(n, players.length)]));
+  const oldOnes = players.filter(p => p.net && p.net < newest && now - p.at < 7 * 864e5).length;
+  $('xOld').textContent = oldOnes ? `${oldOnes} active player${oldOnes === 1 ? ' is' : 's are'} on an older version and can't play online with the newest one.` : '';
+
+  // regions and languages
+  const reg = {};
+  players.forEach(p => { const k = `${p.region ? countryLabel(p.region) : 'No region'} · ${(p.lang || '?').toUpperCase()}`; reg[k] = (reg[k] || 0) + 1; });
+  table3($('xRegion'), Object.entries(reg).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, n]) => [k, n, pct(n, players.length)]));
+
+  // the paid pack
+  const owners = players.filter(p => p.pack).length;
+  $('xPack').textContent = owners; $('xPackPct').textContent = pct(owners, players.length);
+  const veterans = players.filter(p => (p.matches || 0) >= 10);
+  $('xPackNote').textContent = veterans.length ? `Among players with 10 or more matches: ${pct(veterans.filter(p => p.pack).length, veterans.length)}.` : '';
+}
+
 async function load() {
   $('meta').textContent = 'Loading…';
   try {
@@ -342,6 +528,7 @@ async function load() {
     const old = list.length - geo.length;
     $('geoNote').textContent = old ? `${old} visit${old === 1 ? '' : 's'} from before 10 Dec have no region and aren't counted here.` : '';
 
+    await exfil();
     await launchEmails();
 
     for (const [g, p] of [['lastfire', 'lf'], ['hotpursuitzero', 'hp']]) {

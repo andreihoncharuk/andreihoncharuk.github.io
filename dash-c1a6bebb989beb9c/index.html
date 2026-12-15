@@ -86,14 +86,21 @@ td{overflow-wrap:anywhere}
 .tabs em:empty{display:none}
 [data-tab][hidden]{display:none}
 .panel+.panel{margin-top:16px}
-.quota{margin:0 0 16px}
-.quota h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.quota h2 small{font-size:13px;color:var(--dim);text-transform:none;letter-spacing:0;font-weight:400}
-.meters{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.meter .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.quota{position:relative;flex:0 0 auto;margin-top:4px}
+.quota[hidden]{display:none}
+.quota summary{list-style:none;cursor:pointer;width:168px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.quota summary::-webkit-details-marker{display:none}
+.quota summary:hover{border-color:var(--dim)}
+.quota summary:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+.quota[open] summary{border-color:var(--me)}
+.quota .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(360px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.quota .pop h2{margin:0 0 4px}
+.quota .pop .note:first-of-type{margin-top:4px}
+.meter .top{display:flex;justify-content:space-between;gap:8px;font-size:13px}
 .meter .top b{font-weight:600;font-variant-numeric:tabular-nums}
 .meter .top span{color:var(--dim);font-variant-numeric:tabular-nums}
-.meter .track{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter .track{height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
 .meter .fill{height:100%;border-radius:4px;background:var(--me)}
 .meter.hi .fill{background:var(--warn)}.meter.full .fill{background:#ff6b6b}
 .meter.full .top span{color:#ff6b6b}
@@ -101,8 +108,21 @@ td{overflow-wrap:anywhere}
 </head>
 <body>
 <div class="wrap">
-  <h1>Six Strokes Studio · stats</h1>
-  <div class="meta" id="meta">Private page.</div>
+  <div class="head">
+    <div>
+      <h1>Six Strokes Studio · stats</h1>
+      <div class="meta" id="meta">Private page.</div>
+    </div>
+    <details class="quota" id="quota" hidden>
+      <summary title="Firebase free limits: this dashboard's reads today. Click for details." id="qMeters"></summary>
+      <div class="pop">
+        <h2>Firebase free limits</h2>
+        <div class="note" id="qReset"></div>
+        <p class="note" id="qNote"></p>
+        <p class="note" id="qOwn"></p>
+      </div>
+    </details>
+  </div>
 
   <div id="gate" class="card">
     <p>Sign in with the studio's Google account to see the numbers.</p>
@@ -117,12 +137,6 @@ td{overflow-wrap:anywhere}
       <button role="tab" data-to="lastfire">Last Fire</button>
       <button role="tab" data-to="hotpursuit">Hot Pursuit Zero</button>
     </nav>
-    <div class="card quota" id="quota">
-      <h2>Firebase free limits <small id="qReset"></small></h2>
-      <div class="meters" id="qMeters"></div>
-      <p class="note" id="qNote"></p>
-      <p class="note" id="qOwn"></p>
-    </div>
     <div class="grid panel" data-tab="exfil">
       <div class="wide card" id="xHead">
         <h2>Exfil 2088: Rivals · players</h2>
@@ -329,7 +343,7 @@ $('reloadAll').onclick = async () => { await idb.clear(); load(); };
 
 onAuthStateChanged(auth, user => {
   const ok = user && user.email === OWNER;
-  $('gate').hidden = !!ok; $('app').hidden = !ok;
+  $('gate').hidden = !!ok; $('app').hidden = !ok; $('quota').hidden = !ok;
   $('gateErr').textContent = user && !ok ? `Signed in as ${user.email}: this account has no access.` : '';
   if (ok) load();
 });
@@ -628,12 +642,16 @@ function quota(done) {
   let t = { day: '', n: 0 }; try { t = JSON.parse(localStorage.getItem('dashReads') || 'null') || t; } catch (e) {}
   if (t.day !== start.toISOString()) t = { day: start.toISOString(), n: 0 };
   if (done) { t.n += reads; try { localStorage.setItem('dashReads', JSON.stringify(t)); } catch (e) {} }
-  $('qMeters').innerHTML = `<div class="meter${t.n >= 50000 ? ' full' : t.n >= 40000 ? ' hi' : ''}"><div class="top"><b>This dashboard's reads today</b>`
-    + `<span>${t.n.toLocaleString('en')} / 50,000 · ${t.n >= 50000 ? 'limit reached' : Math.round(t.n / 500) + '%'}</span></div>`
+  $('qMeters').innerHTML = `<div class="meter${t.n >= 50000 ? ' full' : t.n >= 40000 ? ' hi' : ''}"><div class="top"><b>${t.n.toLocaleString('en')} / 50k</b>`
+    + `<span>${t.n >= 50000 ? 'full' : Math.round(t.n / 500) + '%'}</span></div>`
     + `<div class="track"><div class="fill" style="width:${Math.min(100, t.n / 500).toFixed(1)}%"></div></div></div>`;
-  $('qNote').innerHTML = 'Free each day: 50,000 reads, 20,000 writes and 20,000 deletes for the whole project. The bar counts only this browser\'s dashboard; '
+  $('qNote').innerHTML = `This dashboard has used ${t.n.toLocaleString('en')} of today's 50,000 free reads in this browser. ` + 'Free each day: 50,000 reads, 20,000 writes and 20,000 deletes for the whole project. The bar counts only this browser\'s dashboard; '
     + `the games and the website use the rest. Exact numbers for everything: <a href="${USAGE_URL}" target="_blank" rel="noopener" style="color:var(--me)">Firestore usage in the Firebase console</a> (looking there uses none of the limits).`;
 }
+
+// The limits widget opens like a dropdown: a click outside it or Escape closes it.
+document.addEventListener('click', e => { const q = $('quota'); if (q.open && !q.contains(e.target)) q.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('quota').open) { $('quota').open = false; $('quota').querySelector('summary').focus(); } });
 
 async function load() {
   $('meta').textContent = 'Loading…';
@@ -685,7 +703,7 @@ async function load() {
     $('meta').textContent = 'Updated ' + new Date().toLocaleString();
   } catch (e) {
     $('meta').innerHTML = '<span class="err">Could not load: ' + esc(e.message) + '</span>'
-      + (/quota/i.test(e.message) ? ' The free daily Firestore reads are used up; see the limits below.' : '');
+      + (/quota/i.test(e.message) ? ' The free daily Firestore reads are used up; see the limits in the top right corner.' : '');
   }
   quota(true);
   $('qOwn').textContent = `This refresh used about ${reads.toLocaleString('en')} read${reads === 1 ? '' : 's'}. The first load in a browser downloads everything; later ones ask only for what's new.`;

@@ -167,6 +167,14 @@ td{overflow-wrap:anywhere}
         <p class="note" id="xLevelNote"></p>
       </div>
       <div class="card">
+        <h2>Ranks</h2>
+        <table id="xRanks"></table>
+        <p class="note" id="xRankNote"></p>
+        <h2 style="margin-top:14px">Top players by trophies</h2>
+        <table id="xTop"></table>
+        <p class="note">Anonymous installs: rank and hero level, trophies, and the platform and when they were last seen.</p>
+      </div>
+      <div class="card">
         <h2>Matches · 30 days</h2>
         <div class="kpis">
           <div class="kpi"><b id="xMatches">–</b><span>matches</span></div>
@@ -549,6 +557,18 @@ async function exfil() {
   const lv = players.map(p => p.lvl || 1).sort((a, b) => a - b);
   table3($('xLevels'), bands.map(([a, b]) => [b > 1e8 ? `${a}+` : `${a}–${b}`, lv.filter(l => l >= a && l <= b).length]).filter(r => r[1]).map(([k, n]) => [k, n, pct(n, lv.length)]));
   $('xLevelNote').textContent = lv.length ? `Middle player: level ${lv[Math.floor(lv.length / 2)]}. Highest: ${lv[lv.length - 1]}.` : '';
+
+  // ranks, from trophies (0.1.3 on; older builds don't send them)
+  const RANKS = ['Scrapper', 'Runner', 'Stalker', 'Merc', 'Enforcer', 'Operator', 'Elite', 'Phantom', 'Overlord', 'Neon Legend'];
+  const ranked = players.filter(p => typeof p.rank === 'number');
+  table3($('xRanks'), RANKS.map((n, i) => [`${i + 1}. ${n}`, ranked.filter(p => p.rank === i).length]).filter(r => r[1]).reverse().map(([k, n]) => [k, n, pct(n, ranked.length)]));
+  const tr = ranked.map(p => p.troph || 0).sort((a, b) => a - b);
+  $('xRankNote').textContent = (tr.length ? `Middle player: ${tr[Math.floor(tr.length / 2)].toLocaleString()} trophies. Most: ${tr[tr.length - 1].toLocaleString()}.` : '')
+    + (ranked.length < players.length ? ` ${players.length - ranked.length} player${players.length - ranked.length === 1 ? ' is' : 's are'} on a build that doesn't report ranks yet.` : '');
+
+  const seenAgo = d => { const m = Math.round((now - d) / 6e4); return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+  table3($('xTop'), [...ranked].sort((a, b) => (b.troph || 0) - (a.troph || 0)).slice(0, 10)
+    .map(p => [`${RANKS[p.rank] || '?'} · LV ${p.lvl || 1}`, (p.troph || 0).toLocaleString(), `${p.plat === 'ios' ? 'iPhone' : p.plat === 'android' ? 'Android' : p.plat}, ${seenAgo(p.at)}`]));
 
   // matches
   const avg = (list, f) => list.length ? list.reduce((s, x) => s + f(x), 0) / list.length : 0;

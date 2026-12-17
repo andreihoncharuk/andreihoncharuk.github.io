@@ -157,6 +157,12 @@ body.purge .hud-bar i{background:var(--purge)}
 .loadout h2{font-size:clamp(52px,7vw,104px);margin-bottom:24px}
 .loadout .about p{color:#c3ccd8;max-width:46ch}
 .loadout .ctas{margin-top:28px}
+.news-head{font-size:clamp(28px,2.6vw,40px);margin:56px 0 18px}
+.news{list-style:none;margin:0 0 16px;padding:0;max-width:46ch}
+.news li{position:relative;padding-left:22px;margin:0 0 14px;color:#c3ccd8}
+.news li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--cyan)}
+.news b{color:var(--ink);font-weight:600}
+.loadout .about .news-more{color:var(--dim)}
 .spec{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:8px 0 0}
 .spec div{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .spec dt{color:var(--dim);font-size:16px}
@@ -744,6 +750,13 @@ body.purge :is(.bar,.first) .tl-clock time{color:var(--purge)}
         <p>Go solo or in squads of two, or play Last One Out, where there&rsquo;s no flight at all.</p>
         <p>Find us at <strong class="handle">@exfil.2088.rivals</strong> on TikTok or Instagram.</p>
         <div class="ctas"><a class="btn sm cut" href="https://www.tiktok.com/@exfil.2088.rivals"><svg aria-hidden="true" fill="currentColor"><use href="#i-tt"/></svg>TikTok</a><a class="btn sm cut" href="https://www.instagram.com/exfil.2088.rivals/"><svg aria-hidden="true" fill="currentColor"><use href="#i-ig"/></svg>Instagram</a></div>
+        <h3 class="news-head">New in 0.1.2</h3>
+        <ul class="news">
+          <li><b>New Year Raids, Dec 22 – Jan 7.</b> Snow falls on the city every other day, and rivals leave footprints in it. Play matches to earn 5 festive rewards.</li>
+          <li><b>Health vending machines.</b> Stand at one with $50 in your bag and it patches you back to full health.</li>
+          <li><b>A livelier match selection.</b> The infected roam the streets below, and now and then the dropship switches to its thermal camera.</li>
+        </ul>
+        <p class="news-more">Plus fixes to matches, menus and online play.</p>
       </div>
       <dl class="spec">
         <div><dt>Players online</dt><dd>6</dd></div>

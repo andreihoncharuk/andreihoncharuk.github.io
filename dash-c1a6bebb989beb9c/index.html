@@ -157,22 +157,30 @@ td{overflow-wrap:anywhere}
         <p class="note">Seen in the last 5 minutes with the game open. Phones report every 3 minutes and whenever they move between screens.</p>
       </div>
       <div class="card">
-        <h2>Modes · 30 days</h2>
-        <table id="xModes"></table>
-        <p class="note" id="xKinds"></p>
-      </div>
-      <div class="card">
         <h2>Hero levels</h2>
         <table id="xLevels"></table>
         <p class="note" id="xLevelNote"></p>
       </div>
       <div class="card">
-        <h2>Ranks</h2>
-        <table id="xRanks"></table>
-        <p class="note" id="xRankNote"></p>
-        <h2 style="margin-top:14px">Top players by trophies</h2>
-        <table id="xTop"></table>
-        <p class="note">Anonymous installs: rank and hero level, trophies, and the platform and when they were last seen.</p>
+        <h2>Coming back</h2>
+        <table id="xRet"></table>
+        <p class="note">Of the players who started at least 1 / 7 days ago, how many played a match again that many days after their first day.</p>
+      </div>
+      <div class="card">
+        <h2>Modes · 30 days</h2>
+        <table id="xModes"></table>
+        <p class="note" id="xKinds"></p>
+      </div>
+      <div class="card">
+        <h2>Busiest hours · 30 days</h2>
+        <div class="bars" id="xHours"></div>
+        <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <p class="note">Matches by the hour they ended, in this browser's time zone.</p>
+      </div>
+      <div class="card">
+        <h2>Platforms and versions</h2>
+        <table id="xPlat"></table>
+        <p class="note err" id="xOld"></p>
       </div>
       <div class="card">
         <h2>Matches · 30 days</h2>
@@ -185,43 +193,9 @@ td{overflow-wrap:anywhere}
         <p class="note" id="xPer"></p>
       </div>
       <div class="card">
-        <h2>Coming back</h2>
-        <table id="xRet"></table>
-        <p class="note">Of the players who started at least 1 / 7 days ago, how many played a match again that many days after their first day.</p>
-      </div>
-      <div class="card">
         <h2>Online matchmaking · 30 days</h2>
         <table id="xMm"></table>
         <p class="note">Online matches fill with bots when not enough people are queuing. Few people per match means the queue is thin.</p>
-      </div>
-      <div class="card">
-        <h2>Busiest hours · 30 days</h2>
-        <div class="bars" id="xHours"></div>
-        <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-        <p class="note">Matches by the hour they ended, in this browser's time zone.</p>
-      </div>
-      <div class="card">
-        <h2>Weapons · 30 days</h2>
-        <table id="xGuns"></table>
-        <p class="note">Matches played with each, and how often those got out.</p>
-      </div>
-      <div class="card">
-        <h2>Platforms and versions</h2>
-        <table id="xPlat"></table>
-        <p class="note err" id="xOld"></p>
-      </div>
-      <div class="card">
-        <h2>Regions and languages</h2>
-        <table id="xRegion"></table>
-        <p class="note">The phone's region setting and the game's language.</p>
-      </div>
-      <div class="card">
-        <h2>Vanguard Pack</h2>
-        <div class="kpis">
-          <div class="kpi"><b id="xPack">–</b><span>players who own it</span></div>
-          <div class="kpi"><b id="xPackPct">–</b><span>of all players</span></div>
-        </div>
-        <p class="note" id="xPackNote"></p>
       </div>
       <div class="card">
         <h2>Promo-code pack</h2>
@@ -230,6 +204,32 @@ td{overflow-wrap:anywhere}
           <div class="kpi"><b id="xAnyPack">–</b><span>players with either pack</span></div>
         </div>
         <p class="note" id="xPromoNote"></p>
+      </div>
+      <div class="card">
+        <h2>Regions and languages</h2>
+        <table id="xRegion"></table>
+        <p class="note">The phone's region setting and the game's language.</p>
+      </div>
+      <div class="card">
+        <h2>Weapons · 30 days</h2>
+        <table id="xGuns"></table>
+        <p class="note">Matches played with each, and how often those got out.</p>
+      </div>
+      <div class="card">
+        <h2>Ranks</h2>
+        <table id="xRanks"></table>
+        <p class="note" id="xRankNote"></p>
+        <h2 style="margin-top:14px">Top players by trophies</h2>
+        <table id="xTop"></table>
+        <p class="note">Anonymous installs: rank and hero level, trophies, and the platform and when they were last seen.</p>
+      </div>
+      <div class="card">
+        <h2>Vanguard Pack</h2>
+        <div class="kpis">
+          <div class="kpi"><b id="xPack">–</b><span>players who own it</span></div>
+          <div class="kpi"><b id="xPackPct">–</b><span>of all players</span></div>
+        </div>
+        <p class="note" id="xPackNote"></p>
       </div>
     </div>
     <div class="grid panel" data-tab="site">

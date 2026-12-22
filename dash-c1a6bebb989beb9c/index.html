@@ -519,7 +519,7 @@ async function exfil() {
   for (const k in c.matches) if (c.matches[k].day < utcFrom) delete c.matches[k];
   await idb.set('exfil', c);
   // installs that are the same player as a later one (a reinstall before the game kept its id in the save)
-  const SAME_AS_LATER = new Set(['cff9a7092449418f']);
+  const SAME_AS_LATER = new Set(['cff9a7092449418f', '480d9646f7eb48d6']);   // both: the creator's iPhone, now 1d19dadad10f435c
   const players = Object.entries(c.players).filter(([id, p]) => p.plat !== 'test' && !SAME_AS_LATER.has(id)).map(([, p]) => p).map(p => ({ ...p, at: p.seen instanceof Date ? p.seen : new Date(0) }));
   // `at` is the server's time the match was sent (when it ended)
   const matches = Object.values(c.matches).filter(m => m.plat !== 'test').map(m => ({ ...m, when: m.at instanceof Date ? m.at : new Date(Date.parse(m.day + 'T12:00:00Z')) }));

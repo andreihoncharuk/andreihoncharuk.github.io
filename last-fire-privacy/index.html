@@ -39,19 +39,18 @@ footer{margin-top:48px;padding-top:22px;border-top:1.5px solid var(--line);color
 <div class="wrap">
 <a class="back" href="/"><span>&larr;</span> Six Strokes Studio</a>
 <h1>Privacy policy — Last Fire</h1>
-<p class="meta">Last updated: 3 November 2026</p>
+<p class="meta">Last updated: 22 December 2026</p>
 
 <p>Last Fire (“the app”) is published by Six Strokes Studio (Andrii Honcharuk),
 <a href="mailto:sixstrokesstudio@gmail.com">sixstrokesstudio@gmail.com</a>. This policy
-covers the Last Fire mobile app (Android package <code>com.sixstrokes.lastfire</code>).</p>
+covers the Last Fire mobile app (Android package and iOS bundle ID <code>com.sixstrokes.lastfire</code>).</p>
 
 <h2>What the app stores</h2>
-<p>A few values are saved only on your device: your best wave, how many runs and deaths you have
-had, and your music and sound settings. A run in progress is not saved. The app has no account
-system and does not send any of this anywhere (apart from the anonymous play statistics described below).</p>
-<p>Uninstalling the app removes this data. Your game progress never leaves your device,
-so we hold no copy of it. The only data stored outside your device is the invite-code data
-and the anonymous play statistics described below.</p>
+<p>Your game data is saved only on your device: your saved run, your best wave, how many runs and deaths
+you have had, your feats, and your settings. The app has no account system and does not send any of this
+anywhere (apart from the anonymous play statistics on Android, described below).</p>
+<p>Uninstalling the app removes this data. We hold no copy of your saved game. The only data we store
+outside your device is the invite-code data and, on Android, the anonymous play statistics described below.</p>
 
 <h2>Advertising</h2>
 <p>The app shows ads through Google AdMob, and never in the middle of a fight:</p>
@@ -62,11 +61,14 @@ once every 90 seconds and never in the first two minutes of play;</li>
 call in a supply drop of materials between waves.</li>
 </ul>
 <p>To deliver and measure ads, the Google Mobile Ads SDK may collect device information such as the
-advertising identifier, IP address, device model and app usage related to ads.</p>
+advertising identifier, IP address, device model and app usage related to ads. On iOS the app does not ask
+for permission to track you across other companies’ apps and websites, so it does not have access to the
+device’s advertising identifier (IDFA).</p>
 <p>Where required by law (for example in the EEA, the UK and Switzerland), the app asks for your
 consent through Google’s consent form before any ads are requested. You can review or change that
-choice at any time in the app (the shield button on the title screen, or Pause → Privacy →
-Ad privacy options) or in your device settings (Android: Settings → Google → Ads).</p>
+choice at any time in the app (Settings → Privacy → Ad privacy options). Your device also has its own ad
+settings (Android: Settings → Google → Ads; iOS: Settings → Privacy &amp; Security → Tracking and Apple
+Advertising).</p>
 <p>Google acts as an independent controller for the data it collects through the ads SDK.
 Requests about that data should be directed to Google:</p>
 <ul>
@@ -92,7 +94,7 @@ Google acts as our processor for it (<a href="https://firebase.google.com/suppor
 privacy and security</a>). To have your invite data deleted, follow the steps on our <a href="/data-deletion/">data deletion page</a>.</p>
 
 <h2>Play statistics</h2>
-<p>From version 1.0.14, the app sends a few anonymous play statistics so we can see where the game is too
+<p>On Android, from version 1.0.14, the app sends a few anonymous play statistics so we can see where the game is too
 hard or too confusing, for example how far players get before their first run ends. It sends a small record
 when the app opens, when a run ends and when you leave the app. Each record contains only:</p>
 <ul>
@@ -106,11 +108,13 @@ together. It is not linked to your name, email, Google account, advertising iden
 game, and are never used for advertising or sold. The app never waits for them: if you are offline, nothing
 is sent. As with any internet connection, Google receives the device’s IP address when a record is sent; we
 do not store it.</p>
+<p>The iOS version does not send play statistics.</p>
 
 <h2>Purchases</h2>
-<p>The app offers one optional in-app purchase, the minigun, through Google Play Billing. Payment is handled
-entirely by Google Play: we never see your payment details. The app only receives Google Play’s
-confirmation that the item was bought, so it can unlock it and restore it after a reinstall.</p>
+<p>The app offers one optional in-app purchase, the minigun, through Google Play Billing on Android and the
+App Store on iOS. Payment is handled entirely by Google Play or Apple: we never see your payment details. The
+app only receives the store’s confirmation that the item was bought, so it can unlock it and restore it after
+a reinstall.</p>
 
 <h2>Children</h2>
 <p>The app is not directed at children under 13 and does not knowingly collect data from
@@ -119,7 +123,7 @@ address below and we will act on it.</p>
 
 <h2>Your choices</h2>
 <ul>
-<li>Reset or delete the advertising identifier in your device settings.</li>
+<li>On Android, reset or delete the advertising identifier in your device settings.</li>
 <li>Withdraw or change ad-personalization consent at any time, as described above.</li>
 <li>Rewarded ads are always optional; the game can be played without watching any.</li>
 <li>The invite feature is optional: if you never open the invite window, enter a code or share yours, nothing beyond the anonymous ID and your unused code is stored.</li>

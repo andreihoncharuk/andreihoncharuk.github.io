@@ -520,7 +520,20 @@ async function exfil() {
   await idb.set('exfil', c);
   // installs that are the same player as a later one (a reinstall before the game kept its id in the save)
   const SAME_AS_LATER = new Set(['cff9a7092449418f', '480d9646f7eb48d6']);   // both: the creator's iPhone, now 1d19dadad10f435c
-  const players = Object.entries(c.players).filter(([id, p]) => p.plat !== 'test' && !SAME_AS_LATER.has(id)).map(([, p]) => p).map(p => ({ ...p, at: p.seen instanceof Date ? p.seen : new Date(0) }));
+  // A reinstall on a build that doesn't keep its id in the save (0.1.3 and older) starts a new install id, but the cloud save
+  // brings the progress back. So an install is the same player as a later one when both are on the same platform, region
+  // and language, it had real progress (20+ matches), the later one started no earlier, has at least its matches, wins and
+  // level, and a near-identical win rate. A brand-new player starts from 0 and can't match that.
+  const live = Object.entries(c.players).filter(([id, p]) => p.plat !== 'test' && !SAME_AS_LATER.has(id));
+  const ms = p => new Date(p.seen instanceof Date ? p.seen : p.seen?.seconds ? p.seen.seconds * 1000 : 0);
+  const rate = p => (p.wins || 0) / Math.max(1, p.matches || 0);
+  const sameLater = (a, b) => a !== b && a.plat === b.plat && a.region === b.region && a.lang === b.lang
+    && (a.matches || 0) >= 20 && (b.matches || 0) >= (a.matches || 0) && (b.wins || 0) >= (a.wins || 0) && (b.lvl || 0) >= (a.lvl || 0)
+    && String(b.first || '') >= String(a.first || '') && ms(b) >= ms(a) && Math.abs(rate(a) - rate(b)) < 0.08;
+  const merged = new Set(live.filter(([, a]) => live.some(([, b]) => sameLater(a, b))).map(([id]) => id));
+  // the player's first day is the earliest of the installs merged into it, so a reinstall isn't counted as a new player
+  const firstOf = b => live.filter(([id, a]) => merged.has(id) && sameLater(a, b)).reduce((f, [, a]) => a.first && a.first < f ? a.first : f, b.first);
+  const players = live.filter(([id]) => !merged.has(id)).map(([, p]) => p).map(p => ({ ...p, first: firstOf(p), at: p.seen instanceof Date ? p.seen : new Date(0) }));
   // `at` is the server's time the match was sent (when it ended)
   const matches = Object.values(c.matches).filter(m => m.plat !== 'test').map(m => ({ ...m, when: m.at instanceof Date ? m.at : new Date(Date.parse(m.day + 'T12:00:00Z')) }));
   const recent = matches.filter(m => m.when >= from);
